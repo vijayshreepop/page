@@ -1,9 +1,9 @@
 [
   {
     "id": "pop-gypsum-materials",
-    "name": "POP & Gypsum Materials",
+    "name": "POP POWDER",
     "description": "Plaster of Paris, gypsum powder and related raw materials.",
-    "image": "",
+    "image": "assets/banners/pop-powder-5pkl7.webp",
     "subcategories": [
       "POP Powder",
       "Gypsum Powder"
@@ -11,19 +11,18 @@
   },
   {
     "id": "gypsum-ceiling-products",
-    "name": "Gypsum Ceiling Products",
-    "description": "Gypsum boards and tiles for false ceilings.",
-    "image": "",
+    "name": "Gypsum BOARDS",
+    "description": "Gypsum boards For Premium Gypsum Ceiling For Your Interior",
+    "image": "assets/banners/gypsum-boards-5rib9.webp",
     "subcategories": [
-      "Gypsum Boards",
-      "Ceiling Tiles"
+      "Gypsum Boards"
     ]
   },
   {
     "id": "pvc-ceiling-panels",
     "name": "PVC Ceiling Panels",
     "description": "PVC panels for ceilings in homes, shops and offices.",
-    "image": "",
+    "image": "assets/banners/pvc-ceiling-panels-5ue5q.webp",
     "subcategories": [
       "Plain",
       "Printed",
@@ -33,10 +32,10 @@
   {
     "id": "fluted-panels",
     "name": "Fluted Panels",
-    "description": "Ribbed wall panels for feature walls and TV units.",
-    "image": "",
+    "description": "Fluted Wall panels for feature walls and TV units.",
+    "image": "assets/banners/fluted-panels-5wmh7.webp",
     "subcategories": [
-      "Interior"
+      "Interior Decoration, TV Units, Bedroom Wall, Office Reception ETC."
     ]
   },
   {
