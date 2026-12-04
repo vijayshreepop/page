@@ -63,7 +63,10 @@ test('mobile, PIN and customer validation', () => {
   for (const v of ['12345', '5876543210', '98765432101', 'abc']) assert.equal(normalizeMobile(v), '');
   assert.ok(validPin('395010') && !validPin('095010') && !validPin('39501'));
   assert.deepEqual(validateCustomer(customer), {});
-  assert.equal(Object.keys(validateCustomer({})).length, 7);
+  assert.equal(Object.keys(validateCustomer({})).length, 6);
+  assert.deepEqual(validateCustomer({ ...customer, email: '' }), {});
+  assert.ok(validateCustomer({ ...customer, email: 'bad' }).email);
+  assert.ok(orderMessage({ company: 'X', order: buildOrder([{ id: 'a', qty: 1 }], products), customer: { ...customer, email: '' }, categoryName: () => 'C' }).includes('Email: Not given'));
 });
 test('search, filters and sorting', () => {
   const ids = (f) => filterProducts(products, categories, f).map((p) => p.id);
