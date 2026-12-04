@@ -51,7 +51,7 @@ export default function Checkout({ query }) {
             <Field label="Full name" required autoComplete="name" maxLength="80" {...props('name')} />
             <Field label="Mobile number" required type="tel" autoComplete="tel" maxLength="18" {...props('mobile')} />
           </div>
-          <Field label="Email address" required type="email" autoComplete="email" maxLength="120" {...props('email')} />
+          <Field label="Email address" type="email" autoComplete="email" maxLength="120" {...props('email')} />
           <Field label="Full address" required as="textarea" rows="3" autoComplete="street-address" maxLength="300" {...props('address')} />
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="City" required autoComplete="address-level2" maxLength="60" {...props('city')} />
