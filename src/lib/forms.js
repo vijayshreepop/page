@@ -15,7 +15,7 @@ export function validateCustomer(c) {
   const e = {};
   if (t(c.name).length < 2) e.name = 'Enter your full name.';
   if (!normalizeMobile(c.mobile)) e.mobile = 'Enter a 10-digit Indian mobile number, such as 98765 43210.';
-  if (!validEmail(c.email)) e.email = 'Enter an email address, such as name@example.com.';
+  if (t(c.email) && !validEmail(c.email)) e.email = 'Check this email address or leave it empty.';
   if (t(c.address).length < 8) e.address = 'Enter your full address, including house or shop number and street.';
   if (!t(c.city)) e.city = 'Enter your city.';
   if (!t(c.state)) e.state = 'Choose or type your state.';

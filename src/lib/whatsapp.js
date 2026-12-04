@@ -33,7 +33,7 @@ export function orderMessage({ company, order, customer, categoryName, test = fa
     '', '*CUSTOMER INFORMATION*',
     `Full Name: ${one(customer.name)}`,
     `Mobile: ${mobile(customer.mobile)}`,
-    `Email: ${one(customer.email)}`,
+    `Email: ${one(customer.email) || 'Not given'}`,
     `Address: ${one(customer.address)}`,
     `City: ${one(customer.city)}`,
     `State: ${one(customer.state)}`,
