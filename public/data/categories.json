@@ -19,6 +19,13 @@
     ]
   },
   {
+    "id": "ceiling-channels",
+    "name": "CEILING CHANNELS",
+    "description": "GI CHANNELS FOR FRAMING IN CEILING , USED FOR GYPUSM CEILING FRAMING MATERIALS.",
+    "image": "assets/banners/ceiling-channels-kzuzf.webp",
+    "subcategories": []
+  },
+  {
     "id": "pvc-ceiling-panels",
     "name": "PVC Ceiling Panels",
     "description": "PVC panels for ceilings in homes, shops and offices.",
@@ -39,87 +46,45 @@
     ]
   },
   {
-    "id": "wpvc-panels",
-    "name": "WPVC Panels",
-    "description": "Wood-polymer composite panels for walls.",
-    "image": "",
+    "id": "fluted-panels-gold-line",
+    "name": "FLUTED PANELS GOLD LINE",
+    "description": "FLUTED PANEL WITH GOLD LINE BETWEEN GROOVES, TEXTURE PANELS , AND UNIQUE PANELS FOR EVERY TYPE OF CEILING , TV UNIT, WALL ETC.",
+    "image": "assets/banners/fluted-panels-gold-line-l3hz8.webp",
     "subcategories": []
   },
   {
     "id": "soffit-panels",
     "name": "Soffit Panels",
     "description": "Panels for soffits, balconies and covered areas.",
-    "image": "",
-    "subcategories": []
-  },
-  {
-    "id": "charcoal-panels",
-    "name": "Charcoal Panels",
-    "description": "Decorative charcoal-finish wall panels and louvers.",
-    "image": "",
+    "image": "assets/banners/soffit-panels-l4qw5.webp",
     "subcategories": []
   },
   {
     "id": "uv-marble-sheets",
     "name": "UV Marble Sheets",
     "description": "Glossy marble-look sheets for walls.",
-    "image": "",
-    "subcategories": []
-  },
-  {
-    "id": "uv-marble-rolls",
-    "name": "UV Marble Rolls",
-    "description": "Flexible marble-look material supplied in rolls.",
-    "image": "",
-    "subcategories": []
-  },
-  {
-    "id": "pu-stone-panels",
-    "name": "PU Stone Panels",
-    "description": "Lightweight stone-texture panels.",
-    "image": "",
-    "subcategories": []
-  },
-  {
-    "id": "pu-feather-panels",
-    "name": "PU Feather Panels",
-    "description": "Lightweight textured PU decorative panels.",
-    "image": "",
+    "image": "assets/banners/uv-marble-sheets-l5dqn.webp",
     "subcategories": []
   },
   {
     "id": "moulding-patti",
     "name": "Moulding Patti",
     "description": "Mouldings and trims for ceilings and walls.",
-    "image": "",
+    "image": "assets/banners/moulding-patti-l5qp6.webp",
     "subcategories": [
       "Wall Moulding",
       "Ceiling Cornice"
     ]
   },
   {
-    "id": "glass-tiles",
-    "name": "Glass Tiles",
-    "description": "Decorative glass tiles.",
-    "image": "",
-    "subcategories": []
-  },
-  {
     "id": "ceiling-accessories",
     "name": "Ceiling Accessories",
     "description": "Channels, screws, tapes and other fitting items.",
-    "image": "",
+    "image": "assets/banners/ceiling-accessories-l6b2m.webp",
     "subcategories": [
       "Channels",
       "Fasteners",
       "Tapes"
     ]
-  },
-  {
-    "id": "other-interior-products",
-    "name": "Other Interior Products",
-    "description": "More interior decoration materials.",
-    "image": "",
-    "subcategories": []
   }
 ]
