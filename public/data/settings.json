@@ -42,11 +42,7 @@
     "categoryTitle": "Shop by category",
     "categoryIds": [],
     "featuredTitle": "Featured products",
-    "featuredProductIds": [
-      "smp-fp-001",
-      "smp-uvs-001",
-      "smp-pvc-001"
-    ],
+    "featuredProductIds": [],
     "aboutTitle": "About our business",
     "aboutText": "VIJAY SHREE POP & PVC supplies ceiling and interior decoration materials in Surat.",
     "experienceText": "Serving customers since 2009",
