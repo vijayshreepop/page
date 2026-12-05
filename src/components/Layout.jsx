@@ -24,53 +24,57 @@ export function socialLinks(s) {
 function Header({ path }) {
   const { cart, settings, text, logo } = useStore();
   const [open, setOpen] = useState(false);
+  const [find, setFind] = useState(false);
   const [q, setQ] = useState('');
-  useEffect(() => setOpen(false), [path]);
-  const search = (e) => { e.preventDefault(); setOpen(false); go('/products', { q: q.trim() }); };
-  const link = ([to, key]) => (
+  useEffect(() => { setOpen(false); setFind(false); }, [path]);
+  const search = (e) => { e.preventDefault(); setOpen(false); setFind(false); go('/products', { q: q.trim() }); };
+  const link = ([to, key], cls = '') => (
     <a key={to} href={`#${to}`} aria-current={path === to ? 'page' : undefined}
-      className={`border-b-2 py-2 text-sm font-semibold ${path === to ? 'border-gold' : 'border-transparent hover:border-gold'}`}>{text[key]}</a>
-  );
-  const searchForm = (cls) => (
-    <form onSubmit={search} role="search" className={`items-center border border-line bg-surface ${cls}`}>
-      <input className="min-w-0 flex-1 px-3 py-2 text-sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Product name or code" aria-label="Search products" />
-      <button className="p-2.5" aria-label="Search"><LuSearch aria-hidden /></button>
-    </form>
+      className={`border-b-2 whitespace-nowrap py-2 text-sm font-semibold ${path === to ? 'border-gold' : 'border-transparent hover:border-gold/60'} ${cls}`}>{text[key]}</a>
   );
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg">
-      <div className="wrap flex h-18 items-center gap-3">
-        <a href="#/" className="flex min-w-0 items-center gap-2">
-          <img src={logo} alt={`${settings.company.name} logo`} width="64" height="64" className="logo-plate size-16 shrink-0" />
-          <span className="font-display text-base font-bold leading-tight sm:text-lg">{settings.company.name}</span>
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
+      <div className="wrap flex items-center gap-3 py-2 sm:gap-4 sm:py-3">
+        <a href="#/" className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <img src={logo} alt={`${settings.company.name} logo`} width="80" height="80" className="logo-plate size-14 shrink-0 sm:size-20" />
+          <span className="min-w-0">
+            <span className="block font-display text-lg leading-tight sm:text-2xl xl:whitespace-nowrap">{settings.company.name}</span>
+            <span className="hidden text-sm text-muted sm:block">{settings.company.tagline}</span>
+          </span>
         </a>
-        {searchForm('ml-auto hidden w-72 md:flex')}
-        <a href="#/cart" className="btn btn-secondary btn-sm relative ml-auto md:ml-0" aria-label={`Cart, ${cart.length} ${cart.length === 1 ? 'product' : 'products'}`}>
-          <LuShoppingCart aria-hidden className="size-5" /><span className="hidden sm:inline">Cart</span>
-          {cart.length > 0 && <span className="min-w-5 rounded-full bg-gold px-1.5 text-xs text-bg">{cart.length}</span>}
-        </a>
-        <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu">
-          {open ? <LuX className="size-6" aria-hidden /> : <LuMenu className="size-6" aria-hidden />}
-        </button>
+        <nav aria-label="Main" className="ml-auto hidden gap-5 xl:flex">{NAV.map((n) => link(n))}</nav>
+        <div className="ml-auto flex items-center gap-1 sm:gap-2 xl:ml-0">
+          <button className="p-2.5" aria-label="Search products" aria-expanded={find} onClick={() => setFind(!find)}><LuSearch className="size-5" aria-hidden /></button>
+          <a href="#/cart" className="btn btn-secondary btn-sm relative" aria-label={`Cart, ${cart.length} ${cart.length === 1 ? 'product' : 'products'}`}>
+            <LuShoppingCart aria-hidden className="size-5" /><span className="hidden sm:inline">Cart</span>
+            {cart.length > 0 && <span className="min-w-5 rounded-full bg-gold px-1.5 text-xs text-bg">{cart.length}</span>}
+          </a>
+          <button className="p-2.5 xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Menu">
+            {open ? <LuX className="size-6" aria-hidden /> : <LuMenu className="size-6" aria-hidden />}
+          </button>
+        </div>
       </div>
-      <nav aria-label="Main" className="wrap hidden gap-7 lg:flex">{NAV.map(link)}</nav>
+      {find && (
+        <form onSubmit={search} role="search" className="wrap flex items-center gap-2 pb-3">
+          <input autoFocus className="input mt-0 min-w-0 flex-1" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Product name or code" aria-label="Search products by name or code" />
+          <button className="btn btn-primary">Search</button>
+        </form>
+      )}
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="wrap flex flex-col items-start gap-1 pb-4 lg:hidden">
-          {searchForm('mb-2 flex w-full md:hidden')}
-          {NAV.map(link)}
-        </nav>
+        <nav id="mobile-nav" aria-label="Main" className="wrap flex flex-col items-start gap-1 pb-4 xl:hidden">{NAV.map((n) => link(n, 'text-lg'))}</nav>
       )}
     </header>
   );
 }
 
 function Footer() {
-  const { settings: s, categories } = useStore();
+  const { settings: s, categories, logo } = useStore();
   return (
     <footer className="mt-16 border-t border-line bg-[#060a13] pb-24 text-muted sm:pb-8">
       <div className="flutes h-3" aria-hidden />
       <div className="wrap grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
+          <img src={logo} alt="" width="112" height="112" className="logo-plate mb-4 size-28" />
           <p className="font-display text-xl text-fg">{s.company.name}</p>
           <p className="mt-2 text-sm">{s.company.tagline}</p>
           <p className="mt-1 text-sm text-gold">Since {s.company.since}</p>
