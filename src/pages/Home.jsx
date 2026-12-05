@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { safeLink } from '../lib/catalog.js';
 import { assetUrl } from '../lib/draft.js';
-import { ProductGrid } from '../components/Cards.jsx';
+import { CategoryTiles, ProductGrid } from '../components/Cards.jsx';
 import ContactBlock from '../components/ContactBlock.jsx';
 import { GalleryGrid } from './Projects.jsx';
 
@@ -96,19 +96,7 @@ export default function Home() {
       <Hero />
       <Section>
         <Head title={h.categoryTitle} to="#/categories" label="See all categories" />
-        <ul className="divide-y divide-line border-y border-line">
-          {list.map((c) => {
-            const n = products.filter((p) => p.category === c.id).length;
-            return (
-              <li key={c.id}>
-                <a href={`#/category/${c.id}`} className="group flex items-baseline justify-between gap-4 py-5 sm:py-7">
-                  <span className="font-display text-2xl transition-[transform,color] duration-300 group-hover:translate-x-3 group-hover:text-gold sm:text-4xl">{c.name}</span>
-                  <span className="shrink-0 text-sm text-muted">{n} {n === 1 ? 'product' : 'products'}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <CategoryTiles categories={list} />
       </Section>
       {featured.length > 0 && (
         <Section className="pt-0 sm:pt-0">
